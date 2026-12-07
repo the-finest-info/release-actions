@@ -13,8 +13,8 @@ jobs:
     env:
       VALIDATOR: spec-validator
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version: stable
           cache: false
@@ -22,7 +22,7 @@ jobs:
         run: |
           go install "github.com/thst71/spec-validator/cmd/spec-validator@v$(awk '$1 == "version" { print $2 }' .agents/spec-validator.lock)"
           go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
-      - uses: arduino/setup-task@v2
+      - uses: arduino/setup-task@v3
         with:
           version: 3.x
           repo-token: ${{ secrets.GITHUB_TOKEN }}
